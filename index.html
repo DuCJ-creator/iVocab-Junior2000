@@ -121,6 +121,137 @@ body.in-grade #grade{display:block}
   .grade-head{padding-top:28px}
 }
 
+
+/* ---------- overview pages: grammar 60 / structure / vocab index ---------- */
+#overview{display:none}
+body.in-overview #home,body.in-overview #grade,body.in-overview #unit{display:none}
+body.in-overview #overview{display:block}
+/* Appendices: one accordion card under the three grade cards — the only
+   entry to Grammar Index / Sentence Structures / Vocabulary Index */
+.appendices{margin-top:22px;background:var(--card);border:1px solid var(--goldsoft);
+  border-radius:6px 18px 18px 6px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.appendices::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;
+  background:var(--gold);z-index:2}
+.app-head{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;
+  border:none;color:var(--ink);font:inherit;padding:20px 24px 20px 30px}
+.app-head .app-title{font-family:"Noto Serif TC","Newsreader",serif;font-size:1.45rem;
+  font-weight:900;line-height:1.3}
+.app-head .app-title .en{font-weight:700}
+.app-head .app-sub{color:var(--ink2);font-size:.92rem;margin-top:2px}
+.app-head .app-chev{margin-left:auto;flex:none;width:38px;height:38px;border-radius:50%;
+  border:1.5px solid var(--line);color:var(--teal);display:flex;align-items:center;
+  justify-content:center;font-size:1.05rem;transition:transform .25s}
+.appendices.open .app-chev{transform:rotate(180deg)}
+.app-head:hover .app-chev{border-color:var(--teal)}
+.app-panel{display:none;border-top:1px solid var(--line)}
+.appendices.open .app-panel{display:block}
+.app-link{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;
+  width:100%;text-align:left;background:none;border:none;border-top:1px dashed var(--line);
+  color:var(--ink);font:inherit;padding:16px 24px 16px 30px}
+.app-link:first-child{border-top:none}
+.app-link:hover{background:var(--pill)}
+.app-link .app-name{font-family:"Noto Serif TC","Newsreader",serif;font-weight:700;
+  font-size:1.18rem;line-height:1.4}
+.app-link .app-name .en{color:var(--teal)}
+.app-link .app-desc{grid-column:1;color:var(--ink2);font-size:.92rem}
+.app-link .app-arr{grid-column:2;grid-row:1/3;color:var(--gold);font-weight:700;font-size:1.15rem}
+@media (prefers-reduced-motion:reduce){ .app-head .app-chev{transition:none} }
+@media (max-width:600px){
+  .app-head{padding:17px 18px 17px 24px}
+  .app-head .app-title{font-size:1.28rem}
+  .app-link{padding:14px 18px 14px 24px}
+}
+.ov-wrap{max-width:920px;margin:0 auto;padding:0 20px 64px}
+.ov-head{padding:38px 0 6px}
+.ov-head .back{color:var(--teal);background:none;border:none;cursor:pointer;font:inherit;
+  font-weight:700;padding:4px 0}
+.ov-head h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:10px 0 4px;font-weight:900;line-height:1.25}
+.ov-head .ov-sub{color:var(--ink2);margin:0;font-size:1rem;max-width:44em}
+.ov-sec{margin-top:34px}
+.ov-sec>h2{font-size:1.35rem;margin:0 0 2px}
+.ov-sec>.ov-sec-sub{color:var(--ink2);margin:0 0 14px;font-size:.94rem}
+.ov-list{background:var(--card);border:1px solid var(--goldsoft);border-radius:16px;
+  box-shadow:var(--shadow);overflow:hidden}
+.grow{display:grid;grid-template-columns:3.2em 5.6em 1fr auto;gap:4px 14px;align-items:center;
+  width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);
+  padding:13px 18px;color:var(--ink);font:inherit}
+.grow:first-child{border-top:none}
+.grow:hover{background:var(--pill)}
+.grow .gno{color:var(--gold);font-weight:700;font-size:.92rem}
+.grow .gunit{color:var(--teal);font-weight:700;font-size:.88rem;letter-spacing:.04em;white-space:nowrap}
+.grow .gtitle{font-weight:700;font-size:1.02rem;line-height:1.45}
+.grow .gen{display:block;font-family:"Newsreader",serif;font-weight:500;color:var(--ink2);font-size:.94rem}
+.grow .glesson{display:block;color:var(--ink2);font-size:.85rem;font-weight:400}
+.grow .garr{color:var(--gold);font-weight:700}
+.idx-tools{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--bg) 82%,transparent);
+  padding:16px 0 12px}
+.idx-search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.idx-search input{flex:1;min-width:200px;font:inherit;font-size:1.02rem;color:var(--ink);
+  background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:11px 20px}
+.idx-search input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.idx-count{color:var(--ink2);font-size:.92rem;white-space:nowrap}
+.idx-count b{color:var(--ink)}
+.idx-letters{display:flex;flex-wrap:wrap;gap:4px;margin-top:11px}
+.idx-letters button{border:1px solid var(--line);background:var(--card);color:var(--teal);
+  border-radius:8px;min-width:34px;padding:5px 0;font-weight:700;font-family:"Newsreader",serif}
+.idx-letters button:hover{background:var(--tealbg);color:#fff}
+.idx-letters button:disabled{opacity:.3;cursor:default}
+.idx-letter{scroll-margin-top:150px;margin-top:26px}
+.idx-letter>h2{font-family:"Newsreader",serif;font-size:1.5rem;color:var(--teal);margin:0 0 8px;
+  border-bottom:2px solid var(--goldsoft);padding-bottom:4px}
+.irow{display:grid;grid-template-columns:minmax(9em,1.1fr) 5.2em 1.4fr auto;gap:2px 14px;align-items:baseline;
+  width:100%;text-align:left;background:none;border:none;border-bottom:1px dashed var(--line);
+  padding:9px 8px;color:var(--ink);font:inherit}
+.irow:hover{background:var(--pill)}
+.irow .iw{font-family:"Newsreader",serif;font-weight:700;font-size:1.1rem}
+.irow .ipos{color:var(--ink2);font-style:italic;font-size:.88rem}
+.irow .im{color:var(--ink2);font-size:.95rem}
+.irow .iunit{color:var(--gold);font-weight:700;font-size:.85rem;white-space:nowrap}
+.idx-empty{display:none;color:var(--ink2);text-align:center;padding:36px 0;font-size:1rem}
+.st-card{background:var(--card);border:1px solid var(--goldsoft);border-radius:16px;
+  box-shadow:var(--shadow);padding:22px 26px;margin-top:18px}
+.st-card h2{margin:0 0 8px;font-size:1.3rem}
+.st-card h3{margin:20px 0 8px;font-size:1.08rem}
+.st-card p{margin:8px 0;color:var(--ink)}
+.st-card .muted{color:var(--ink2);font-size:.94rem}
+.st-ex{background:var(--pill);border-radius:12px;padding:12px 16px;margin:10px 0;
+  font-family:"Newsreader","Noto Serif TC",serif;font-size:1.1rem;line-height:1.7}
+.st-ex .zh-s{font-family:"Noto Sans TC",sans-serif;color:var(--ink2);font-size:.92rem}
+.st-ex b{color:var(--teal)}
+.st-ex .vb{color:var(--bad);font-weight:700}
+.st-table{width:100%;border-collapse:collapse;margin:10px 0}
+.st-table td,.st-table th{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top;
+  text-align:left;line-height:1.7}
+.st-table th{border-top:none;color:var(--teal);font-size:.92rem}
+.st-table td:first-child{font-family:"Newsreader",serif;font-weight:700;color:var(--teal);
+  white-space:nowrap;width:9em}
+.st-table .zh-s{display:block;color:var(--ink2);font-size:.92rem}
+.st-table .ex{display:block;margin-top:6px}
+.st-table .ex .zh-s{display:block}
+.st-table.sub td:first-child{width:7.5em;white-space:normal}
+.fanboys{font-family:"Newsreader",serif;font-size:1.25rem;font-weight:700;
+  letter-spacing:.14em;color:var(--teal);margin:6px 0 2px}
+.fanboys b{color:var(--bad)}
+.st-types{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.st-types .st-card{margin-top:0}
+.st-tag{display:inline-block;background:var(--pill);color:var(--teal);font-weight:700;
+  font-size:.8rem;padding:2px 12px;border-radius:999px;margin-bottom:6px}
+@media (max-width:700px){
+  .st-types{grid-template-columns:1fr}
+  .grow{grid-template-columns:2.4em 1fr auto;padding:12px 14px}
+  .grow .gunit{grid-column:2}
+  .grow .gmain{grid-column:2}
+  .grow .gno{grid-row:1/3;align-self:center}
+  .grow .garr{grid-column:3;grid-row:1/3;align-self:center}
+  .irow{grid-template-columns:1fr auto;padding:9px 4px}
+  .irow .ipos{grid-column:1}
+  .irow .im{grid-column:1}
+  .irow .iunit{grid-column:2;grid-row:1/4}
+  .st-card{padding:18px}
+  .st-table td:first-child{width:6.5em;white-space:normal}
+  .idx-letter{scroll-margin-top:190px}
+}
+
 /* ---------- unit reader (paginated) ---------- */
 #unit{display:none}
 body.in-unit{overflow:hidden;padding-bottom:0;
@@ -312,6 +443,10 @@ body.nomark .vw sup{display:none}
   padding:3px 13px;border-radius:999px}
 .struct-of{color:var(--ink2);font-size:.88rem;font-weight:700}
 .struct-head h2 .zh-name{font-size:1.05rem;color:var(--gold);margin-left:8px}
+.struct-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:none;
+  border:1.5px solid var(--teal);color:var(--teal);border-radius:999px;
+  padding:7px 16px;font:inherit;font-weight:700;font-size:.92rem}
+.struct-link:hover{background:var(--tealbg);color:#fff}
 /* the five simple-sentence patterns, listed in full on every lesson's
    Simple page so students meet them again and again */
 .five-pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;margin:12px 0 4px}
@@ -498,6 +633,33 @@ input[type=range]{flex:1;accent-color:var(--teal);height:28px;margin:0;min-width
         </div>
       </article>
     </div>
+
+    <section class="appendices" id="appendices">
+      <button class="app-head" type="button" id="appToggle" aria-expanded="false" aria-controls="appPanel">
+        <span>
+          <span class="app-title"><span class="en">Appendices</span> 附錄</span>
+          <span class="app-sub" style="display:block">文法、句型與字彙的總索引，查閱用</span>
+        </span>
+        <span class="app-chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="app-panel" id="appPanel">
+        <button class="app-link" type="button" data-go-view="grammar">
+          <span class="app-name"><span class="en">Grammar Index</span>　60 核心文法</span>
+          <span class="app-desc">三年 60 課、每課一個核心文法點，可用關鍵字搜尋，點進該課文法頁</span>
+          <span class="app-arr" aria-hidden="true">→</span>
+        </button>
+        <button class="app-link" type="button" data-go-view="structure">
+          <span class="app-name"><span class="en">Sentence Structures</span>　句型結構</span>
+          <span class="app-desc">四種句型、對等與從屬連接詞的分別、簡單句五句型，一次說清楚</span>
+          <span class="app-arr" aria-hidden="true">→</span>
+        </button>
+        <button class="app-link" type="button" data-go-view="vocab">
+          <span class="app-name"><span class="en">Vocabulary Index</span>　字彙索引</span>
+          <span class="app-desc">全三冊 2,061 字依字母順序排列，標明冊別、單元與序號，可搜尋、點字進該課</span>
+          <span class="app-arr" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -511,6 +673,11 @@ input[type=range]{flex:1;accent-color:var(--teal);height:28px;margin:0;min-width
     </div>
     <div class="units" id="unitGrid"></div>
   </div>
+</div>
+
+<!-- ================= OVERVIEW: grammar 60 / structure / vocab index ================= -->
+<div id="overview">
+  <div class="ov-wrap" id="ovContent"></div>
 </div>
 
 <!-- ================= UNIT READER (paginated, built per unit) ================= -->
@@ -529,21 +696,8 @@ input[type=range]{flex:1;accent-color:var(--teal);height:28px;margin:0;min-width
     </nav>
     <div class="r-sub">
       <div id="pageLabel">封面</div>
-      <div class="toolbar" id="autoTools" role="group" aria-label="自動閱讀">
-        <button class="tgl" id="autoPlay" type="button" aria-pressed="false" title="自動捲動／自動翻頁（無聲）">▶ 自動</button>
-        <button class="tgl" id="autoScroll" type="button" aria-pressed="true" title="提詞器式自動往下捲（只捲動，不朗讀）">⬇ 捲動</button>
-        <button class="tgl" id="autoFlip" type="button" aria-pressed="true" title="依閱讀時間自動翻到下一頁（只翻頁，不朗讀）">📖 翻頁</button>
-        <button class="tgl" id="autoFollow" type="button" aria-pressed="false" title="跟讀：播放自然朗讀，畫面跟著句子捲動翻頁">🔊 跟讀</button>
-        <select class="tgl" id="autoSpeed" aria-label="自動速度">
-          <option value="slow">慢速</option>
-          <option value="medium" selected>中速</option>
-          <option value="fast">快速</option>
-        </select>
-        <button class="tgl" id="flipSound" type="button" aria-pressed="true" title="翻頁音效開關">🔊 翻頁聲：開</button>
-        <span id="autoStatus" aria-live="polite" style="align-self:center;color:var(--ink2);font-size:.88rem;font-weight:700"></span>
-      </div>
       <div class="toolbar hidden" id="storyTools" role="group" aria-label="閱讀設定">
-        <button class="tgl" id="readPage" type="button">▶ 朗讀整頁</button>
+        <button class="tgl" id="readPage" type="button">▶ 朗讀本頁</button>
         <button class="tgl" id="tglMark" aria-pressed="true">單字標記</button>
         <button class="tgl" id="tglZh" aria-pressed="false">中文翻譯</button>
       </div>
@@ -684,25 +838,44 @@ function renderGrade(g){
     grid.appendChild(card);
   });
 }
+function datasetFor(g){return g==="9"?DATA9:g==="8"?DATA8:DATA;}
 function showView(view){
   if(view.indexOf("grade")===0)renderGrade(view.slice(5));
+  if(view==="grammar")renderGrammarOverview();
+  else if(view==="structure")renderStructure();
+  else if(view==="vocab"||/^index[789]$/.test(view))renderVocabIndex();
   document.body.classList.toggle("in-grade",view.indexOf("grade")===0);
   document.body.classList.toggle("in-unit",view.indexOf("unit")===0);
-  if(view.indexOf("unit")!==0){var a=document.getElementById("audio");if(a&&!a.paused)a.pause();stopSpeech();if(window.stopAutoAll)stopAutoAll();}
+  document.body.classList.toggle("in-overview",
+    view==="grammar"||view==="structure"||view==="vocab"||/^index[789]$/.test(view));
+  if(view.indexOf("unit")!==0){var a=document.getElementById("audio");if(a&&!a.paused)a.pause();stopSpeech();}
   window.scrollTo(0,0);
 }
 function go(view){showView(view);try{history.pushState(null,"","#"+view);}catch(e){}}
-function enterUnit(n){
+var unitReturn=null;
+function enterUnit(n,jump,ret){
   var g=curGrade;
-  buildUnit((g==="9"?DATA9:g==="8"?DATA8:DATA)[n-1]);
+  buildUnit(datasetFor(g)[n-1]);
+  unitReturn=ret||null;
+  document.getElementById("backGrade").textContent=
+    ret==="grammar"?"← Grammar Index":
+    ret==="vocab"?"← Vocabulary Index":
+    "← Grade "+g+" 單元";
   go("unit"+g+"-"+n);
-  goToPage(0,-1,true);
+  if(jump&&jump.section){
+    var t=sectionFirst[jump.section];
+    goToPage(t===undefined?0:t,1,true);
+  }else if(jump&&jump.word){
+    goToPage(sectionFirst["單字表"]+Math.floor((jump.word-1)/6),1,true);
+    openWord(jump.word);
+  }else goToPage(0,-1,true);
 }
 function route(){
   var h=location.hash.replace("#","");
   var m=h.match(/^unit([789])-(\d{1,2})$/);
-  if(m&&+m[2]>=1&&+m[2]<=20){curGrade=m[1];buildUnit((m[1]==="9"?DATA9:m[1]==="8"?DATA8:DATA)[+m[2]-1]);showView(h);goToPage(0);return;}
+  if(m&&+m[2]>=1&&+m[2]<=20){curGrade=m[1];unitReturn=null;buildUnit(datasetFor(m[1])[+m[2]-1]);showView(h);goToPage(0);return;}
   if(h==="unit1"){buildUnit(DATA[0]);showView("unit7-1");goToPage(0);return;}
+  if(h==="grammar"||h==="structure"||h==="vocab"||/^index[789]$/.test(h)){showView(h);return;}
   showView(/^grade[789]$/.test(h)?h:"home");
 }
 window.addEventListener("hashchange",route);
@@ -711,7 +884,8 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-open-grade]"),func
   b.addEventListener("click",function(ev){ev.stopPropagation();go("grade"+b.dataset.openGrade);});
 });
 Array.prototype.forEach.call(document.querySelectorAll(".gcard"),function(card){
-  card.addEventListener("click",function(){
+  card.addEventListener("click",function(ev){
+    if(ev.target.closest("[data-go-view]"))return;
     var b=card.querySelector("[data-open-grade]");
     if(b)go("grade"+b.dataset.openGrade);
   });
@@ -719,7 +893,293 @@ Array.prototype.forEach.call(document.querySelectorAll(".gcard"),function(card){
 Array.prototype.forEach.call(document.querySelectorAll("[data-go-home]"),function(b){
   b.addEventListener("click",function(){go("home");});
 });
-document.getElementById("backGrade").addEventListener("click",function(){go("grade"+curGrade);});
+document.getElementById("backGrade").addEventListener("click",function(){
+  go(unitReturn||("grade"+curGrade));
+});
+var structReturn=null; /* lesson to return to from Sentence Structures */
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-go-view]");
+  if(b){
+    ev.stopPropagation();
+    if(b.dataset.goView==="structure")
+      structReturn=b.classList.contains("struct-link")&&U?{g:curGrade,n:U.n}:null;
+    go(b.dataset.goView);
+  }
+});
+document.getElementById("appToggle").addEventListener("click",function(){
+  var box=document.getElementById("appendices");
+  var open=box.classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
+
+/* ===== overview pages: 60 grammar points / sentence structure / vocab index ===== */
+var BOOK_INFO={
+  "7":{name:"Grade 7 Short Stories 故事閱讀",focus:"基礎句型、時態與詞類，先把句子站穩"},
+  "8":{name:"Grade 8 Social Science 社會科學",focus:"複雜句、不定詞、動名詞與被動語態"},
+  "9":{name:"Grade 9 Natural Science 自然科學",focus:"分詞、名詞子句、強調、倒裝與假設"}
+};
+function ovHead(backView,backLabel,title,sub){
+  return '<div class="ov-head"><button class="back" type="button" data-go-view="'+backView+'">← '+backLabel+'</button>'+
+    '<h1>'+title+'</h1><p class="ov-sub">'+sub+'</p></div>';
+}
+function renderGrammarOverview(){
+  var html=ovHead("home","首頁 Appendices 附錄","Grammar Index 60 核心文法",
+    "三年 60 課，每課一個核心文法點，由基礎句型一路走到假設與倒裝。可用關鍵字搜尋（中文或英文，如「被動」「passive」「時態」）；點任一項，直接進到該課的「核心文法」頁。");
+  html+='<div class="idx-tools"><div class="idx-search">'+
+    '<input type="search" id="gramSearch" placeholder="搜尋文法關鍵字，如 被動、passive、時態…" aria-label="搜尋文法關鍵字">'+
+    '<span class="idx-count" id="gramCount">共 <b>60</b> 個文法點</span></div></div>';
+  ["7","8","9"].forEach(function(g,gi){
+    var info=BOOK_INFO[g];
+    html+='<section class="ov-sec"><h2>'+esc(info.name)+'</h2>'+
+      '<p class="ov-sec-sub">No. '+(gi*20+1)+'–'+(gi*20+20)+' · '+esc(info.focus)+'</p><div class="ov-list">';
+    datasetFor(g).forEach(function(u,i){
+      var search=(u.grammar.title+" "+u.grammar.en+" "+u.title+" "+u.zh+
+        " grade "+g+" unit "+u.n+" no. "+(gi*20+i+1)+" "+
+        String(u.grammar.intro||"").replace(/<[^>]+>/g," ")).toLowerCase();
+      html+='<button type="button" class="grow" data-g="'+g+'" data-n="'+u.n+'"'+
+        ' data-search="'+esc(search).replace(/"/g,"&quot;")+'">'+
+        '<span class="gno">'+(gi*20+i+1)+'</span>'+
+        '<span class="gunit">UNIT '+u.n+'</span>'+
+        '<span class="gmain"><span class="gtitle">'+esc(u.grammar.title)+'</span>'+
+        '<span class="gen">'+esc(u.grammar.en)+'</span>'+
+        '<span class="glesson">'+esc(u.title)+'（'+esc(u.zh)+'）</span></span>'+
+        '<span class="garr">→</span></button>';
+    });
+    html+='</div></section>';
+  });
+  html+='<p class="idx-empty" id="gramEmpty">找不到符合的文法點，換個關鍵字試試。</p>';
+  var box=document.getElementById("ovContent");
+  box.innerHTML=html;
+  Array.prototype.forEach.call(box.querySelectorAll(".grow"),function(b){
+    b.addEventListener("click",function(){
+      curGrade=b.dataset.g;
+      enterUnit(parseInt(b.dataset.n,10),{section:"核心文法"},"grammar");
+    });
+  });
+  var input=document.getElementById("gramSearch"),count=document.getElementById("gramCount"),
+      empty=document.getElementById("gramEmpty");
+  input.addEventListener("input",function(){
+    var q=input.value.trim().toLowerCase(),shown=0;
+    Array.prototype.forEach.call(box.querySelectorAll(".ov-sec"),function(sec){
+      var any=false;
+      Array.prototype.forEach.call(sec.querySelectorAll(".grow"),function(r){
+        var hit=!q||r.dataset.search.indexOf(q)>=0;
+        r.style.display=hit?"":"none";
+        if(hit){any=true;shown++;}
+      });
+      sec.style.display=any?"":"none";
+    });
+    count.innerHTML=q?("顯示 <b>"+shown+"</b> / 60 個文法點")
+                     :("共 <b>60</b> 個文法點");
+    empty.style.display=shown?"none":"block";
+  });
+}
+function renderStructure(){
+  var five=[
+    ["The baby <span class=\"vb\">sleeps</span>.","嬰兒睡著了。Vi 是不及物動詞，動作不需要受詞，句子就完整了。"],
+    ["She <span class=\"vb\">reads</span> a book.","她讀一本書。Vt 是及物動詞，後面要接受詞 O，意思才完整。"],
+    ["He <span class=\"vb\">is</span> a teacher. / The soup <span class=\"vb\">smells</span> good.",
+     "他是老師。／這湯聞起來很香。SC 是主詞補語，說明主詞的身分或狀態；連綴動詞有 be、smell、look、feel、become 等。"],
+    ["Mom <span class=\"vb\">gave</span> me a gift.",
+     "媽媽給了我一份禮物。IO 是間接受詞（給誰），DO 是直接受詞（給什麼）；也可以說 gave a gift to me。"],
+    ["We <span class=\"vb\">call</span> him Tom. / The news <span class=\"vb\">made</span> her happy.",
+     "我們叫他湯姆。／這消息讓她很開心。OC 是受詞補語，補充說明受詞是誰、變成怎樣。"]
+  ];
+  var html=structReturn
+    ? ovHead("unit"+structReturn.g+"-"+structReturn.n,
+        "回到 Grade "+structReturn.g+" · Unit "+structReturn.n+" 句型",
+        "Sentence Structures 句型結構",
+        "每一課的「故事句型結構」把故事句子依四種句型分組。這一頁先把四種句型的定義、兩種連接詞的分別，和簡單句五句型一次說清楚。")
+    : ovHead("home","首頁 Appendices 附錄","Sentence Structures 句型結構",
+        "每一課的「故事句型結構」把故事句子依四種句型分組。這一頁先把四種句型的定義、兩種連接詞的分別，和簡單句五句型一次說清楚。");
+
+  html+='<section class="ov-sec"><div class="st-card"><h2>先分清楚：什麼是子句（Clause）</h2>'+
+    '<p>子句是一組有<b>主詞＋動詞</b>的字。分兩種：</p>'+
+    '<div class="st-ex"><b>獨立子句</b> Independent Clause — 意思完整，可以自己站成一句。<br>'+
+    'The rain <span class="vb">stopped</span>.<span class="zh-s">　雨停了。</span></div>'+
+    '<div class="st-ex"><b>從屬子句</b> Dependent Clause — 有主詞和動詞，但意思未完，不能自己站成一句，必須靠著獨立子句。<br>'+
+    'because the rain <span class="vb">stopped</span> …<span class="zh-s">　因為雨停了……（然後呢？還沒說完）</span></div>'+
+    '<p class="muted">四種句型的分別，就看一句話裡有幾個獨立子句、幾個從屬子句。</p></div></section>';
+
+  html+='<section class="ov-sec"><h2>四種句型</h2><p class="ov-sec-sub">紅字是句中的動詞——和每課句型頁的標示一樣。</p><div class="st-types">'+
+    '<div class="st-card"><span class="st-tag">1 個獨立子句</span><h2 class="en">Simple Sentence 簡單句</h2>'+
+    '<p>只有一個獨立子句。主詞或動詞可以不只一個，仍然是簡單句。</p>'+
+    '<div class="st-ex">The old lion <span class="vb">slept</span> under the tree.<div class="zh-s">老獅子睡在樹下。</div></div>'+
+    '<div class="st-ex">Mei and Tom <span class="vb">run</span> and <span class="vb">laugh</span>.<div class="zh-s">梅和湯姆又跑又笑。（兩個主詞、兩個動詞，還是一個子句）</div></div></div>'+
+    '<div class="st-card"><span class="st-tag">獨立子句 ＋ 獨立子句</span><h2 class="en">Compound Sentence 複合句</h2>'+
+    '<p>兩個（或以上）獨立子句，用<b>對等連接詞</b> for / and / nor / but / or / yet / so（FANBOYS）連起來，兩邊地位相等。</p>'+
+    '<div class="st-ex">The rain <span class="vb">stopped</span>, so we <span class="vb">went</span> outside.<div class="zh-s">雨停了，所以我們到外面去。</div></div></div>'+
+    '<div class="st-card"><span class="st-tag">獨立子句 ＋ 從屬子句</span><h2 class="en">Complex Sentence 複雜句</h2>'+
+    '<p>一個獨立子句，加上一個由<b>從屬連接詞</b> because / when / if / although 等帶出的從屬子句。</p>'+
+    '<div class="st-ex">We <span class="vb">went</span> outside because the rain <span class="vb">stopped</span>.<div class="zh-s">我們到外面去，因為雨停了。</div></div>'+
+    '<div class="st-ex">Because the rain <span class="vb">stopped</span>, we <span class="vb">went</span> outside.<div class="zh-s">從屬子句放前面，後面加逗號。</div></div></div>'+
+    '<div class="st-card"><span class="st-tag">獨立 ×2 ＋ 從屬 ×1 以上</span><h2 class="en">Compound-Complex Sentence 複合複雜句</h2>'+
+    '<p>至少兩個獨立子句，再加上至少一個從屬子句——複合句和複雜句的合體。</p>'+
+    '<div class="st-ex">Because the rain <span class="vb">stopped</span>, we <span class="vb">went</span> outside, and the children <span class="vb">played</span> in the garden.<div class="zh-s">因為雨停了，我們到外面去，孩子們在花園裡玩。</div></div></div>'+
+    '</div></section>';
+
+  html+='<section class="ov-sec"><div class="st-card"><h2>連接詞兩大家族：對等 vs 從屬</h2>'+
+    '<p>這是最容易混淆、也最不能混為一談的一組分別。</p>'+
+    '<h3>對等連接詞 Coordinating Conjunctions — 連接地位相等的兩邊</h3>'+
+    '<p>對等連接詞一共七個，記住首字母拼成的 <b>FANBOYS</b> 就不會漏：</p>'+
+    '<p class="fanboys"><b>F</b>or　<b>A</b>nd　<b>N</b>or　<b>B</b>ut　<b>O</b>r　<b>Y</b>et　<b>S</b>o</p>'+
+    '<table class="st-table"><tr><th>連接詞</th><th>意思</th><th>例子</th></tr>'+
+    '<tr><td>for</td><td>因為（說明理由，語氣較正式，放在後一句）</td><td class="en">She stayed home, <b>for</b> she was ill.<span class="zh-s">她待在家裡，因為她病了。</span></td></tr>'+
+    '<tr><td>and</td><td>而且、和（並列、加添）</td><td class="en">She sings, <b>and</b> he plays the piano.<span class="zh-s">她唱歌，他彈鋼琴。</span></td></tr>'+
+    '<tr><td>nor</td><td>也不（否定並列，後面倒裝）</td><td class="en">He does not smoke, <b>nor</b> does he drink.<span class="zh-s">他不抽菸，也不喝酒。</span></td></tr>'+
+    '<tr><td>but</td><td>但是（轉折、對比）</td><td class="en">It was cold, <b>but</b> we stayed outside.<span class="zh-s">天氣很冷，但是我們留在外面。</span></td></tr>'+
+    '<tr><td>or</td><td>或者（選擇）；否則</td><td class="en">We can walk, <b>or</b> we can take a bus.<span class="zh-s">我們可以走路，或者搭公車。</span></td></tr>'+
+    '<tr><td>yet</td><td>然而、可是（轉折，帶意外感）</td><td class="en">It was raining, <b>yet</b> we went out.<span class="zh-s">下著雨，然而我們還是出門了。</span></td></tr>'+
+    '<tr><td>so</td><td>所以（結果）</td><td class="en">It rained, <b>so</b> we stayed home.<span class="zh-s">下雨了，所以我們待在家裡。</span></td></tr></table>'+
+    '<p class="muted">兩邊都是獨立子句時，連接詞前面加逗號。對等連接詞也可以連接同類的單字或片語（tea or coffee；slowly but surely）。'+
+    '注意 for 和 because 都是「因為」，但 for 是對等連接詞，只能放在後一句、前面加逗號；because 是從屬連接詞，位置可前可後。</p>'+
+    '<h3>從屬連接詞 Subordinating Conjunctions — 帶出從屬子句（副詞子句九大類）</h3>'+
+    '<p>從屬連接詞帶出的子句叫<b>副詞子句</b>，用來修飾主句，依關係分九大類：時間、地點、原因、結果、目的、讓步／對比、條件、方式、比較。'+
+    '副詞子句放在主句前面時，後面加逗號；放在主句後面時，通常不加逗號。同一個字（如 as、since、while）出現在不同類別時，意思由上下文決定。</p>'+
+    '<table class="st-table sub"><tr><th>關係</th><th>連接詞（全部）與意思 · 例子</th></tr>'+
+    '<tr><td>1. 時間<br>Time</td><td><span class="en"><b>when</b></span> 當……時；<span class="en"><b>whenever</b></span> 每當；<span class="en"><b>as</b></span> 當……時、隨著；<span class="en"><b>while</b></span> 當……時（同時進行）；'+
+    '<span class="en"><b>before</b></span> 在……之前；<span class="en"><b>after</b></span> 在……之後；<span class="en"><b>since</b></span> 自從；<span class="en"><b>till / until</b></span> 直到；'+
+    '<span class="en"><b>the minute / moment / second / instant</b></span> 一……就；<span class="en"><b>every time</b></span> 每一次……時；<span class="en"><b>the day</b></span> 在……那天；'+
+    '<span class="en"><b>as soon as</b></span> 一……就；<span class="en"><b>no sooner … than</b></span> 一……就；<span class="en"><b>hardly / scarcely … when</b></span> 幾乎還沒……就'+
+    '<span class="ex en">When the doorbell rang, I was taking a shower.<span class="zh-s">門鈴響時，我正在洗澡。</span></span>'+
+    '<span class="ex en">As soon as the rain stopped, we went outside.<span class="zh-s">雨一停，我們就到外面去。</span></span></td></tr>'+
+    '<tr><td>2. 地點<br>Place</td><td><span class="en"><b>where</b></span> 在……的地方；<span class="en"><b>wherever</b></span> 無論哪裡；'+
+    '<span class="en"><b>anywhere</b></span> 無論哪裡、任何地方；<span class="en"><b>everywhere</b></span> 到處、無論哪裡'+
+    '<span class="ex en">Where there is smoke, there is fire.<span class="zh-s">有煙的地方就有火（無風不起浪）。</span></span>'+
+    '<span class="ex en">Her son follows her wherever she goes.<span class="zh-s">無論她去哪裡，兒子都跟著她。</span></span></td></tr>'+
+    '<tr><td>3. 原因<br>Reason</td><td><span class="en"><b>because</b></span> 因為；<span class="en"><b>since</b></span> 既然（雙方共知的理由）；<span class="en"><b>as</b></span> 由於；'+
+    '<span class="en"><b>now that</b></span> 既然（現在已經）；<span class="en"><b>considering that</b></span> 考慮到；<span class="en"><b>seeing that</b></span> 鑑於、既然；<span class="en"><b>given that</b></span> 鑑於'+
+    '<span class="ex en">She was late because she had missed the train.<span class="zh-s">她遲到了，因為她錯過了火車。</span></span>'+
+    '<span class="ex en">Now that you are grown up, you should be responsible.<span class="zh-s">既然你已經長大了，就應該負起責任。</span></span></td></tr>'+
+    '<tr><td>4. 結果<br>Result</td><td><span class="en"><b>so … that</b></span> 如此……以致於（so＋形容詞／副詞）；'+
+    '<span class="en"><b>such … that</b></span> 如此（的）……以致於（such＋a＋形容詞＋名詞）'+
+    '<span class="ex en">His business is so successful that he has decided to open another store.<span class="zh-s">他的生意如此成功，以致於他決定再開一家店。</span></span>'+
+    '<span class="ex en">It was such a hot day that we stayed in the shade.<span class="zh-s">那天熱成這樣，我們只好待在陰涼處。</span></span></td></tr>'+
+    '<tr><td>5. 目的<br>Purpose</td><td><span class="en"><b>so that</b></span> 為了、以便；<span class="en"><b>in order that</b></span> 為了、以便（較正式）；'+
+    '<span class="en"><b>lest</b></span> 以免、唯恐；<span class="en"><b>in case</b></span> 以防；<span class="en"><b>for fear that</b></span> 唯恐、以免；<span class="en"><b>in the hope that</b></span> 希望'+
+    '<span class="ex en">He studies hard so that he can get a scholarship.<span class="zh-s">他努力讀書，為了能獲得獎學金。</span></span>'+
+    '<span class="ex en">Take an umbrella in case it rains.<span class="zh-s">帶把傘，以防下雨。</span></span></td></tr>'+
+    '<tr><td>6. 讓步／對比<br>Concession</td><td><span class="en"><b>although / though</b></span> 雖然、儘管；<span class="en"><b>even though</b></span> 即使（事實如此）；'+
+    '<span class="en"><b>even if</b></span> 即使（假設如此）；<span class="en"><b>no matter what / who / how …</b></span> 無論什麼／誰／多麼……；'+
+    '<span class="en"><b>in spite of the fact that</b></span> 儘管事實是；<span class="en"><b>while</b></span> 雖然、而（對比，語氣較輕）；'+
+    '<span class="en"><b>whatever / whoever / however / whichever</b></span> 無論什麼／誰／多麼／哪一個'+
+    '<span class="ex en">Although the exam was difficult, I did it well.<span class="zh-s">儘管考試很難，我還是考得不錯。</span></span>'+
+    '<span class="ex en">However tired I am, I can hold on.<span class="zh-s">無論我多累，我都能撐下去。</span></span></td></tr>'+
+    '<tr><td>7. 條件<br>Condition</td><td><span class="en"><b>if</b></span> 如果；<span class="en"><b>unless</b></span> 除非（＝if … not）；'+
+    '<span class="en"><b>as / so long as</b></span> 只要；<span class="en"><b>only if</b></span> 只有……才；'+
+    '<span class="en"><b>providing / provided that</b></span> 假如、只要；<span class="en"><b>suppose that</b></span> 假設；'+
+    '<span class="en"><b>in case that</b></span> 萬一；<span class="en"><b>on condition that</b></span> 條件是、只要'+
+    '<span class="ex en">If it rains tomorrow, the game will be postponed.<span class="zh-s">如果明天下雨，比賽將延期。</span></span>'+
+    '<span class="ex en">You will miss the bus unless you hurry up.<span class="zh-s">除非你快一點，否則會錯過公車。</span></span></td></tr>'+
+    '<tr><td>8. 方式<br>Manner</td><td><span class="en"><b>as</b></span> 按照、如同；<span class="en"><b>as if</b></span> 好像、彷彿；'+
+    '<span class="en"><b>as though</b></span> 好像、彷彿；<span class="en"><b>how</b></span> 如何、……的方式；<span class="en"><b>the way</b></span> ……的方式、像……一樣'+
+    '<span class="ex en">When in Rome, do as the Romans do.<span class="zh-s">入境隨俗（照當地人的方式做）。</span></span>'+
+    '<span class="ex en">He talks as if he were the boss.<span class="zh-s">他說話的樣子好像他是老闆一樣。</span></span></td></tr>'+
+    '<tr><td>9. 比較<br>Comparison</td><td><span class="en"><b>than</b></span> 比……；<span class="en"><b>as … as</b></span> 和……一樣；'+
+    '<span class="en"><b>not so / as … as</b></span> 不如……那樣；<span class="en"><b>the more … , the more …</b></span> 越……，越……；'+
+    '<span class="en"><b>no more … than</b></span> 不比……更……、和……一樣不'+
+    '<span class="ex en">No one can run faster than Jacky does.<span class="zh-s">沒有人跑得比 Jacky 快。</span></span>'+
+    '<span class="ex en">The more we read, the more we learn.<span class="zh-s">我們讀得越多，學得越多。</span></span></td></tr></table>'+
+    '<p><b>關鍵分別：</b>對等連接詞連接的兩邊地位相等，拿掉連接詞，兩邊各自都能成句；'+
+    '從屬連接詞帶出的子句地位較低，單獨拿出來意思未完（<span class="en">Because it rained.</span> 不是完整句子）。</p>'+
+    '<div class="st-ex">It <span class="vb">rained</span>, <b>so</b> we <span class="vb">stayed</span> home.<div class="zh-s">複合句：so 帶出「結果」，兩邊都是獨立子句。</div></div>'+
+    '<div class="st-ex">We <span class="vb">stayed</span> home <b>because</b> it <span class="vb">rained</span>.<div class="zh-s">複雜句：because 帶出「原因」的從屬子句。</div></div>'+
+    '<p class="muted">同一個意思，兩種句型——方向相反，連接詞就不同，不能互換位置硬套。</p>'+
+    '</div></section>';
+
+  html+='<section class="ov-sec"><div class="st-card"><h2>簡單句五句型</h2>'+
+    '<p>簡單句只有一個子句，但內部結構有五種。每課的 Simple 頁都會把五種完整列出，句卡上也標了對應的編號，一遍一遍強化。</p>';
+  SIMPLE_PATTERNS.forEach(function(fp,i){
+    html+='<div class="st-ex"><b>'+fp.no+' '+fp.pat+'</b>　<span class="zh-s">'+fp.zh+'</span><br>'+
+      five[i][0]+'<div class="zh-s">'+five[i][1]+'</div></div>';
+  });
+  html+='<p class="muted">S＝主詞 Subject，Vi＝不及物動詞，Vt＝及物動詞，O＝受詞 Object，'+
+    'SC＝主詞補語，IO＝間接受詞，DO＝直接受詞，OC＝受詞補語。</p></div></section>';
+
+  html+='<section class="ov-sec"><div class="st-card"><h2>怎麼看每課的「故事句型結構」</h2>'+
+    '<p>進入任一課，點上方「故事句型結構」tab：故事的句子依 Simple → Compound → Complex → Compound-Complex 分組排列，'+
+    '方便同類型對照。句首編號是它在故事中的順序，紅字是句中的動詞，右邊標句型（簡單句另標 ①–⑤ 編號），點 ▶ 只聽那一句。</p>'+
+    '</div></section>';
+
+  document.getElementById("ovContent").innerHTML=html;
+}
+function renderVocabIndex(){
+  /* all three books together: alphabetical first, then Grade → Unit → No. */
+  var entries=[];
+  ["7","8","9"].forEach(function(g){
+    datasetFor(g).forEach(function(u){
+      u.words.forEach(function(w){entries.push({w:w,grade:g,unit:u.n});});
+    });
+  });
+  entries.sort(function(a,b){
+    var ka=a.w[1].toLowerCase().replace(/[^a-z]/g,""),
+        kb=b.w[1].toLowerCase().replace(/[^a-z]/g,"");
+    if(ka!==kb)return ka<kb?-1:1;
+    if(a.grade!==b.grade)return a.grade<b.grade?-1:1;
+    return a.unit-b.unit||a.w[0]-b.w[0];
+  });
+  var letters={},order=[];
+  entries.forEach(function(e){
+    var L=(e.w[1].toLowerCase().match(/[a-z]/)||["?"])[0].toUpperCase();
+    e.letter=L;
+    if(!letters[L]){letters[L]=[];order.push(L);}
+    letters[L].push(e);
+  });
+  var html=ovHead("home","首頁 Appendices 附錄","Vocabulary Index 字彙索引",
+    "全三冊共 "+entries.length.toLocaleString("en-US")+" 個單字，依字母順序排列，同字再依冊別（Grade）、單元（Unit）、序號（No.）排序。可以搜尋英文或中文意思；點任一字，進到該課單字表並開啟字卡。");
+  html+='<div class="idx-tools"><div class="idx-search">'+
+    '<input type="search" id="idxSearch" placeholder="搜尋單字或中文意思…" aria-label="搜尋單字或中文意思">'+
+    '<span class="idx-count" id="idxCount">共 <b>'+entries.length.toLocaleString("en-US")+'</b> 個單字</span></div>'+
+    '<div class="idx-letters" aria-label="字母跳轉">';
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(L){
+    html+='<button type="button" data-letter="'+L+'"'+(letters[L]?"":" disabled")+'>'+L+'</button>';
+  });
+  html+='</div></div><div id="idxList">';
+  order.forEach(function(L){
+    html+='<section class="idx-letter" id="idx-'+L+'"><h2>'+L+'</h2>';
+    letters[L].forEach(function(e){
+      var w=e.w;
+      html+='<button type="button" class="irow" data-grade="'+e.grade+'" data-unit="'+e.unit+'" data-no="'+w[0]+'"'+
+        ' data-search="'+esc((w[1]+" "+w[2]+" "+w[3]+" grade "+e.grade+" unit "+e.unit+" no. "+w[0]).toLowerCase()).replace(/"/g,"&quot;")+'">'+
+        '<span class="iw">'+esc(w[1])+'</span><span class="ipos">'+esc(w[2])+'</span>'+
+        '<span class="im">'+esc(w[3])+'</span>'+
+        '<span class="iunit">Grade '+e.grade+' · Unit '+e.unit+' · No. '+w[0]+'</span></button>';
+    });
+    html+='</section>';
+  });
+  html+='</div><p class="idx-empty" id="idxEmpty">找不到符合的單字，換個關鍵字試試。</p>';
+  var box=document.getElementById("ovContent");
+  box.innerHTML=html;
+  Array.prototype.forEach.call(box.querySelectorAll(".irow"),function(b){
+    b.addEventListener("click",function(){
+      curGrade=b.dataset.grade;
+      enterUnit(parseInt(b.dataset.unit,10),{word:parseInt(b.dataset.no,10)},"vocab");
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-letter]"),function(b){
+    b.addEventListener("click",function(){
+      var t=document.getElementById("idx-"+b.dataset.letter);
+      if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+  });
+  var input=document.getElementById("idxSearch"),count=document.getElementById("idxCount"),
+      empty=document.getElementById("idxEmpty");
+  input.addEventListener("input",function(){
+    var q=input.value.trim().toLowerCase(),shown=0;
+    Array.prototype.forEach.call(box.querySelectorAll(".idx-letter"),function(sec){
+      var any=false;
+      Array.prototype.forEach.call(sec.querySelectorAll(".irow"),function(r){
+        var hit=!q||r.dataset.search.indexOf(q)>=0;
+        r.style.display=hit?"":"none";
+        if(hit){any=true;shown++;}
+      });
+      sec.style.display=any?"":"none";
+    });
+    count.innerHTML=q?("顯示 <b>"+shown.toLocaleString("en-US")+"</b> / "+entries.length.toLocaleString("en-US")+" 個單字")
+                     :("共 <b>"+entries.length.toLocaleString("en-US")+"</b> 個單字");
+    empty.style.display=shown?"none":"block";
+  });
+}
 
 /* ===== unit reader build (paginated, sections never share a screen) ===== */
 var U=null,SENTS=[],pages=[],sentEls=[],zhEls=[],sentPage=[],STORY_PAGES=[];
@@ -741,7 +1201,6 @@ function chunkStory(u){
   return out.map(function(s,i){return {img:0,pos:pos[i%4],banner:i%2,s:s,end:i===out.length-1?1:0};});
 }
 function buildUnit(u){
-  if(window.stopAutoAll)stopAutoAll();
   U=u;SENTS=u.sents;sentEls=[];zhEls=[];sentPage=[];
   var grade=u.grade||7;curGrade=String(grade);
   document.getElementById("backGrade").textContent="← Grade "+grade+" 單元";
@@ -865,6 +1324,8 @@ function buildUnit(u){
     var headHtml='<div class="struct-meta"><span class="struct-count">本篇 '+idx.length+' 句</span>'+
       '<span class="struct-of">四個類型 · 第 '+(ti+1)+' / '+STRUCT_TYPES.length+' 類</span></div>'+
       '<h2 class="en">'+t.type+'<span class="zh-name">'+t.zh+'</span></h2>';
+    headHtml+='<button type="button" class="struct-link" data-go-view="structure">'+
+      'Sentence Structures 句型結構總說明 →</button>';
     if(t.type==="Simple Sentence"){
       headHtml+='<div class="five-pat">';
       SIMPLE_PATTERNS.forEach(function(fp,fi){
@@ -951,7 +1412,7 @@ function goToPage(n,dir,manual){
     pg.classList.toggle("active",i===n);
     pg.classList.remove("turn-next","turn-prev");
   });
-  if(changed&&dir){void pages[n].offsetWidth;pages[n].classList.add(dir>0?"turn-next":"turn-prev");if(window.__flipRustle)__flipRustle(!audio.paused);}
+  if(changed&&dir){void pages[n].offsetWidth;pages[n].classList.add(dir>0?"turn-next":"turn-prev");}
   var sec=pages[n].dataset.section;
   /* per-section numbering everywhere (tabs jump between sections, so a
      global x/total would jump around): 故事 第3/13頁, 單字表 第2/6頁 …;
@@ -976,10 +1437,9 @@ function goToPage(n,dir,manual){
     if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
   });
   if(manual)syncAudioToPage(n);
-  if(window.__autoPageChanged)__autoPageChanged();
 }
-prevPageBtn.addEventListener("click",function(){autoManualPause();goToPage(curPage-1,-1,true);});
-nextPageBtn.addEventListener("click",function(){autoManualPause();goToPage(curPage+1,1,true);});
+prevPageBtn.addEventListener("click",function(){goToPage(curPage-1,-1,true);});
+nextPageBtn.addEventListener("click",function(){goToPage(curPage+1,1,true);});
 document.getElementById("pages").addEventListener("click",function(ev){
   if(ev.target.closest("[data-next-page]"))goToPage(curPage+1,1,true);
   var vw=ev.target.closest(".vw");
@@ -989,14 +1449,14 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
   b.addEventListener("click",function(){
     var target=sectionFirst[b.dataset.tab];
     if(target===undefined||target===curPage)return;
-    autoManualPause();goToPage(target,target>curPage?1:-1,true);
+    goToPage(target,target>curPage?1:-1,true);
   });
 });
 document.addEventListener("keydown",function(ev){
   if(!document.body.classList.contains("in-unit"))return;
   if(document.querySelector(".sheet.open"))return;
-  if(ev.key==="ArrowRight"){autoManualPause();goToPage(curPage+1,1,true);}
-  else if(ev.key==="ArrowLeft"){autoManualPause();goToPage(curPage-1,-1,true);}
+  if(ev.key==="ArrowRight")goToPage(curPage+1,1,true);
+  else if(ev.key==="ArrowLeft")goToPage(curPage-1,-1,true);
 });
 var touchX=null,touchY=null;
 stage.addEventListener("touchstart",function(ev){
@@ -1129,13 +1589,8 @@ playBtn.addEventListener("click",function(){
 });
 document.getElementById("readPage").addEventListener("click",function(){
   if(pages[curPage].dataset.section!=="故事")return;
-  if(!audio.paused&&window.__readAll){stopAutoAll();audio.pause();window.__readAll=false;this.textContent="▶ 朗讀整頁";return;}
-  /* like Illustration 朗讀整頁 + auto: narration drives scroll/flip
-     and continues page after page until story end / pressed again */
   var sp=STORY_PAGES[curPage-1];
-  followArmed=true;window.__readAll=true;stopSpeech();stopAt=null;
-  this.textContent="⏸ 停止朗讀";
-  autoStart();playFrom(SENTS[sp.s[0]][0]);
+  playRange(SENTS[sp.s[0]][0],sentEnd(sp.s[sp.s.length-1]));
 });
 audio.addEventListener("play",function(){
   playBtn.textContent="⏸";
@@ -1143,7 +1598,7 @@ audio.addEventListener("play",function(){
   setNow(t<SENTS[0][0]?-1:curIndex(t),true);
   requestAnimationFrame(tick);
 });
-audio.addEventListener("pause",function(){playBtn.textContent="▶";var rp=document.getElementById("readPage");if(rp)rp.textContent="▶ 朗讀整頁";window.__readAll=false;if(window.autoSyncUI)autoSyncUI();});
+audio.addEventListener("pause",function(){playBtn.textContent="▶";});
 audio.addEventListener("ended",function(){playBtn.textContent="▶";setNow(-1);});
 seek.addEventListener("input",function(){seeking=true;tCur.textContent=fmt(parseFloat(seek.value));});
 seek.addEventListener("change",function(){
@@ -1193,7 +1648,6 @@ function setNow(k,force){
     if((sec==="封面"||sec==="故事")&&sentPage[k]!==curPage){
       goToPage(sentPage[k],sentPage[k]>curPage?1:-1);
     }
-    if(window.scrollFollowSentence)scrollFollowSentence(k);
   }else if(U)nowText.textContent=U.title;
   updateSentenceNav();
 }
@@ -1275,199 +1729,6 @@ function runQuiz(){
   });
   updateScore();
 }
-
-/* ===== auto-read (ported from iVocab Illustration auto.js logic) =====
-   ▶自動 alone is always SILENT scroll+flip. Voice only when 跟讀 is
-   explicitly turned on THIS session (never persisted/restored) or the
-   reader presses play/read-aloud by hand. While narration plays, the
-   view follows the current sentence; manual scrolling pauses only
-   that following for a few seconds. */
-var AUTO_SPEEDS={slow:{px:22,wpm:100,minSec:9,maxSec:24},
-  medium:{px:42,wpm:150,minSec:6,maxSec:16},
-  fast:{px:68,wpm:210,minSec:4,maxSec:10}};
-var autoPrefs={scroll:true,flip:true,speed:"medium"};
-try{var _ap=JSON.parse(localStorage.getItem("ivocab-junior2000-auto")||"null");
-  if(_ap){if(typeof _ap.scroll==="boolean")autoPrefs.scroll=_ap.scroll;
-    if(typeof _ap.flip==="boolean")autoPrefs.flip=_ap.flip;
-    if(AUTO_SPEEDS[_ap.speed])autoPrefs.speed=_ap.speed;}}catch(e){}
-function autoSavePrefs(){try{localStorage.setItem("ivocab-junior2000-auto",
-  JSON.stringify({scroll:autoPrefs.scroll,flip:autoPrefs.flip,speed:autoPrefs.speed}));}catch(e){}}
-var autoRunning=false,autoEverRan=false,autoRaf=null,autoLastTs=0,
-    autoPageStart=0,autoFlipAt=0,autoBottomSince=0,autoCarry=0,
-    followArmed=false,followPauseUntil=0,autoGraceUntil=0;
-var autoPlayBtn=document.getElementById("autoPlay"),
-    autoScrollBtn=document.getElementById("autoScroll"),
-    autoFlipBtn=document.getElementById("autoFlip"),
-    autoFollowBtn=document.getElementById("autoFollow"),
-    autoSpeedSel=document.getElementById("autoSpeed"),
-    autoStatusEl=document.getElementById("autoStatus");
-function autoSpeed(){return AUTO_SPEEDS[autoPrefs.speed]||AUTO_SPEEDS.medium;}
-function autoSyncUI(){
-  autoScrollBtn.setAttribute("aria-pressed",autoPrefs.scroll?"true":"false");
-  autoFlipBtn.setAttribute("aria-pressed",autoPrefs.flip?"true":"false");
-  autoFollowBtn.setAttribute("aria-pressed",followArmed?"true":"false");
-  autoSpeedSel.value=autoPrefs.speed;
-  autoPlayBtn.setAttribute("aria-pressed",autoRunning?"true":"false");
-  autoPlayBtn.textContent=autoRunning?"⏸ 暫停":(autoEverRan?"▶ 繼續":"▶ 自動");
-  autoStatusEl.textContent=!autoRunning?(!audio.paused?"朗讀中…":"")
-    :followArmed?"跟讀中…"
-    :!audio.paused?"朗讀中…"
-    :autoPrefs.scroll?"捲動中…":autoPrefs.flip?"自動翻頁中…":"";
-}
-function autoPageWords(){
-  var t=pages[curPage]?pages[curPage].textContent:"";
-  var m=t.match(/[A-Za-z']+/g);return m?m.length:0;
-}
-function autoArmPage(){
-  autoPageStart=performance.now();autoBottomSince=0;autoCarry=0;
-  var s=autoSpeed(),sec=Math.max(s.minSec,Math.min(s.maxSec,autoPageWords()/s.wpm*60));
-  autoFlipAt=autoPageStart+sec*1000;
-}
-function __autoPageChanged(){autoArmPage();}
-function autoStopLoop(){if(autoRaf)cancelAnimationFrame(autoRaf);autoRaf=null;}
-function autoPause(){
-  autoRunning=false;autoStopLoop();autoSyncUI();
-}
-function autoManualPause(){if(autoRunning&&!followArmed)autoPause();}
-function stopAutoAll(){
-  followArmed=false;autoPause();autoSyncUI();
-}
-function autoTick(ts){
-  if(!autoRunning)return;
-  var dt=Math.min(0.1,(ts-autoLastTs)/1000||0);autoLastTs=ts;
-  if(followArmed){
-    /* narration drives page turns via setNow(); nothing to scroll here */
-    if(audio.paused){stopAutoAll();return;}
-    autoRaf=requestAnimationFrame(autoTick);return;
-  }
-  var maxScroll=Math.max(0,stage.scrollHeight-stage.clientHeight);
-  var atBottom=stage.scrollTop>=maxScroll-2;
-  if(autoPrefs.scroll&&!atBottom){
-    autoCarry+=autoSpeed().px*dt;
-    var step=Math.floor(autoCarry);
-    if(step>0){autoCarry-=step;stage.scrollTop=Math.min(maxScroll,stage.scrollTop+step);}
-    atBottom=stage.scrollTop>=maxScroll-2;
-  }
-  if(atBottom){if(!autoBottomSince)autoBottomSince=ts;}
-  else autoBottomSince=0;
-  var last=curPage>=pages.length-1;
-  var due=false;
-  if(autoPrefs.flip){
-    if(autoPrefs.scroll&&maxScroll>4){
-      due=atBottom&&ts-autoBottomSince>=800&&ts-autoPageStart>=autoSpeed().minSec*1000;
-    }else due=ts>=autoFlipAt;
-  }else if(autoPrefs.scroll){
-    due=atBottom&&ts-autoBottomSince>=800;
-  }
-  if(due){
-    if(last){autoPause();autoStatusEl.textContent="讀完了";return;}
-    goToPage(curPage+1,1);
-    autoArmPage();
-  }
-  autoRaf=requestAnimationFrame(autoTick);
-}
-function autoStart(){
-  if(!document.body.classList.contains("in-unit"))return;
-  autoRunning=true;autoEverRan=true;autoLastTs=performance.now();
-  autoGraceUntil=performance.now()+600;
-  autoArmPage();autoSyncUI();
-  autoStopLoop();autoRaf=requestAnimationFrame(autoTick);
-}
-autoPlayBtn.addEventListener("click",function(){
-  if(autoRunning){stopAutoAll();return;}
-  /* ▶自動 is always silent: clear 跟讀, stop any voice first */
-  followArmed=false;window.__readAll=false;
-  autoPrefs.scroll=true;autoPrefs.flip=true;autoSavePrefs();
-  if(!audio.paused)audio.pause();
-  stopSpeech();stopAt=null;
-  if(curPage>=pages.length-1)goToPage(0,-1);
-  autoStart();
-});
-autoScrollBtn.addEventListener("click",function(){
-  autoPrefs.scroll=!autoPrefs.scroll;
-  if(autoPrefs.scroll&&followArmed){followArmed=false;if(!audio.paused)audio.pause();}
-  autoSavePrefs();autoArmPage();
-  if(autoPrefs.scroll)autoStart();else autoSyncUI();
-});
-autoFlipBtn.addEventListener("click",function(){
-  autoPrefs.flip=!autoPrefs.flip;
-  if(autoPrefs.flip&&followArmed){followArmed=false;if(!audio.paused)audio.pause();}
-  autoSavePrefs();autoArmPage();
-  if(autoPrefs.flip)autoStart();else autoSyncUI();
-});
-autoSpeedSel.addEventListener("change",function(){
-  if(AUTO_SPEEDS[this.value])autoPrefs.speed=this.value;
-  autoSavePrefs();autoArmPage();autoSyncUI();
-});
-autoFollowBtn.addEventListener("click",function(){
-  if(followArmed){stopAutoAll();if(!audio.paused)audio.pause();return;}
-  /* explicit opt-in this session only */
-  followArmed=true;stopSpeech();stopAt=null;
-  var sec=pages[curPage].dataset.section;
-  if(sec!=="故事"){
-    var k=curIndex(audio.currentTime);
-    var target=(k>=0&&audio.currentTime<U.end)?sentPage[k]:1;
-    goToPage(target,target>curPage?1:-1);
-    if(audio.currentTime>=U.end)audio.currentTime=0;
-  }else if(audio.currentTime>=U.end){
-    goToPage(1,-1);audio.currentTime=0;
-  }
-  autoStart();
-  audio.play();
-});
-/* manual interaction pauses silent auto; manual scroll during
-   narration pauses only sentence-following */
-stage.addEventListener("wheel",function(){
-  if(performance.now()<autoGraceUntil)return;
-  if(!audio.paused){followPauseUntil=performance.now()+4000;}
-  else autoManualPause();
-},{passive:true});
-stage.addEventListener("touchmove",function(){
-  if(performance.now()<autoGraceUntil)return;
-  if(!audio.paused){followPauseUntil=performance.now()+4000;}
-},{passive:true});
-audio.addEventListener("ended",function(){if(followArmed)stopAutoAll();});
-function scrollFollowSentence(k){
-  if(audio.paused||k<0||!sentEls[k])return;
-  if(performance.now()<followPauseUntil)return;
-  if(sentPage[k]!==curPage)return;
-  var sr=stage.getBoundingClientRect(),er=sentEls[k].getBoundingClientRect();
-  var target=stage.scrollTop+(er.top-sr.top)-stage.clientHeight*0.35;
-  if(target>stage.scrollTop+4){
-    try{stage.scrollTo({top:target,behavior:"smooth"});}
-    catch(e){stage.scrollTop=target;}
-  }
-}
-/* flip rustle: same WebAudio paper sound + toggle as Illustration flip.js */
-var flipSoundOn=true;try{flipSoundOn=localStorage.getItem("ivocab-flip-sound")!=="0";}catch(e){}
-var flipSoundBtn=document.getElementById("flipSound"),flipCtx=null;
-function flipSoundSync(){flipSoundBtn.setAttribute("aria-pressed",String(flipSoundOn));
-  flipSoundBtn.textContent=flipSoundOn?"🔊 翻頁聲：開":"🔇 翻頁聲：關";}
-flipSoundBtn.addEventListener("click",function(){flipSoundOn=!flipSoundOn;
-  try{localStorage.setItem("ivocab-flip-sound",flipSoundOn?"1":"0");}catch(e){}flipSoundSync();});
-window.__flipRustle=function(quiet){
-  if(!flipSoundOn)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  try{if(!flipCtx)flipCtx=new AC();if(flipCtx.state==="suspended")flipCtx.resume();
-  var ctx=flipCtx,dur=0.55,t0=ctx.currentTime;
-  var buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*dur),ctx.sampleRate);
-  var data=buffer.getChannelData(0),last=0;
-  for(var i=0;i<data.length;i++){var white=Math.random()*2-1;last=last*0.55+white*0.45;data[i]=last*1.6;}
-  var src=ctx.createBufferSource();src.buffer=buffer;
-  var band=ctx.createBiquadFilter();band.type="bandpass";band.Q.value=0.9;
-  band.frequency.setValueAtTime(500,t0);
-  band.frequency.exponentialRampToValueAtTime(2100,t0+dur*0.45);
-  band.frequency.exponentialRampToValueAtTime(650,t0+dur);
-  var low=ctx.createBiquadFilter();low.type="lowpass";low.frequency.value=4200;
-  var gain=ctx.createGain(),peak=quiet?0.045:0.16;
-  gain.gain.setValueAtTime(0.0001,t0);
-  gain.gain.exponentialRampToValueAtTime(peak,t0+0.09);
-  gain.gain.exponentialRampToValueAtTime(peak*0.55,t0+dur*0.55);
-  gain.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
-  src.connect(band);band.connect(low);low.connect(gain);gain.connect(ctx.destination);
-  src.start(t0);src.stop(t0+dur+0.05);}catch(e){}
-};
-flipSoundSync();
-autoSyncUI();
 
 buildUnit(DATA[0]);
 goToPage(0);

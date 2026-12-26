@@ -2,6 +2,7 @@
 
 Grade 7 Short Stories 故事閱讀 / Grade 8 Social Science 社會科學 / Grade 9 Natural Science 自然科學
 共 60 課：圖、字、自然朗讀、閱讀理解、單字表、故事句型結構、核心文法。
+含 Appendices 附錄：Grammar Index（60 核心文法，關鍵字搜尋）、Sentence Structures（FANBOYS 與從屬連接詞分類）、Vocabulary Index（2,061 字字母序）。
 
 ## 結構
 - `index.html` — 網站本體（約 1.6 MB）
