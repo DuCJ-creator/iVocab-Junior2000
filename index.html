@@ -529,6 +529,18 @@ input[type=range]{flex:1;accent-color:var(--teal);height:28px;margin:0;min-width
     </nav>
     <div class="r-sub">
       <div id="pageLabel">封面</div>
+      <div class="toolbar" id="autoTools" role="group" aria-label="自動閱讀">
+        <button class="tgl" id="autoPlay" type="button" aria-pressed="false" title="自動捲動／自動翻頁（無聲）">▶ 自動</button>
+        <button class="tgl" id="autoScroll" type="button" aria-pressed="true" title="提詞器式自動往下捲（只捲動，不朗讀）">⬇ 捲動</button>
+        <button class="tgl" id="autoFlip" type="button" aria-pressed="true" title="依閱讀時間自動翻到下一頁（只翻頁，不朗讀）">📖 翻頁</button>
+        <button class="tgl" id="autoFollow" type="button" aria-pressed="false" title="跟讀：播放自然朗讀，畫面跟著句子捲動翻頁">🔊 跟讀</button>
+        <select class="tgl" id="autoSpeed" aria-label="自動速度">
+          <option value="slow">慢速</option>
+          <option value="medium" selected>中速</option>
+          <option value="fast">快速</option>
+        </select>
+        <span id="autoStatus" aria-live="polite" style="align-self:center;color:var(--ink2);font-size:.88rem;font-weight:700"></span>
+      </div>
       <div class="toolbar hidden" id="storyTools" role="group" aria-label="閱讀設定">
         <button class="tgl" id="readPage" type="button">▶ 朗讀本頁</button>
         <button class="tgl" id="tglMark" aria-pressed="true">單字標記</button>
@@ -675,7 +687,7 @@ function showView(view){
   if(view.indexOf("grade")===0)renderGrade(view.slice(5));
   document.body.classList.toggle("in-grade",view.indexOf("grade")===0);
   document.body.classList.toggle("in-unit",view.indexOf("unit")===0);
-  if(view.indexOf("unit")!==0){var a=document.getElementById("audio");if(a&&!a.paused)a.pause();stopSpeech();}
+  if(view.indexOf("unit")!==0){var a=document.getElementById("audio");if(a&&!a.paused)a.pause();stopSpeech();if(window.stopAutoAll)stopAutoAll();}
   window.scrollTo(0,0);
 }
 function go(view){showView(view);try{history.pushState(null,"","#"+view);}catch(e){}}
@@ -728,6 +740,7 @@ function chunkStory(u){
   return out.map(function(s,i){return {img:0,pos:pos[i%4],banner:i%2,s:s,end:i===out.length-1?1:0};});
 }
 function buildUnit(u){
+  if(window.stopAutoAll)stopAutoAll();
   U=u;SENTS=u.sents;sentEls=[];zhEls=[];sentPage=[];
   var grade=u.grade||7;curGrade=String(grade);
   document.getElementById("backGrade").textContent="← Grade "+grade+" 單元";
@@ -962,9 +975,10 @@ function goToPage(n,dir,manual){
     if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
   });
   if(manual)syncAudioToPage(n);
+  if(window.__autoPageChanged)__autoPageChanged();
 }
-prevPageBtn.addEventListener("click",function(){goToPage(curPage-1,-1,true);});
-nextPageBtn.addEventListener("click",function(){goToPage(curPage+1,1,true);});
+prevPageBtn.addEventListener("click",function(){autoManualPause();goToPage(curPage-1,-1,true);});
+nextPageBtn.addEventListener("click",function(){autoManualPause();goToPage(curPage+1,1,true);});
 document.getElementById("pages").addEventListener("click",function(ev){
   if(ev.target.closest("[data-next-page]"))goToPage(curPage+1,1,true);
   var vw=ev.target.closest(".vw");
@@ -974,14 +988,14 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){
   b.addEventListener("click",function(){
     var target=sectionFirst[b.dataset.tab];
     if(target===undefined||target===curPage)return;
-    goToPage(target,target>curPage?1:-1,true);
+    autoManualPause();goToPage(target,target>curPage?1:-1,true);
   });
 });
 document.addEventListener("keydown",function(ev){
   if(!document.body.classList.contains("in-unit"))return;
   if(document.querySelector(".sheet.open"))return;
-  if(ev.key==="ArrowRight")goToPage(curPage+1,1,true);
-  else if(ev.key==="ArrowLeft")goToPage(curPage-1,-1,true);
+  if(ev.key==="ArrowRight"){autoManualPause();goToPage(curPage+1,1,true);}
+  else if(ev.key==="ArrowLeft"){autoManualPause();goToPage(curPage-1,-1,true);}
 });
 var touchX=null,touchY=null;
 stage.addEventListener("touchstart",function(ev){
@@ -1173,6 +1187,7 @@ function setNow(k,force){
     if((sec==="封面"||sec==="故事")&&sentPage[k]!==curPage){
       goToPage(sentPage[k],sentPage[k]>curPage?1:-1);
     }
+    if(window.scrollFollowSentence)scrollFollowSentence(k);
   }else if(U)nowText.textContent=U.title;
   updateSentenceNav();
 }
@@ -1254,6 +1269,167 @@ function runQuiz(){
   });
   updateScore();
 }
+
+/* ===== auto-read (ported from iVocab Illustration auto.js logic) =====
+   ▶自動 alone is always SILENT scroll+flip. Voice only when 跟讀 is
+   explicitly turned on THIS session (never persisted/restored) or the
+   reader presses play/read-aloud by hand. While narration plays, the
+   view follows the current sentence; manual scrolling pauses only
+   that following for a few seconds. */
+var AUTO_SPEEDS={slow:{px:22,wpm:100,minSec:9,maxSec:24},
+  medium:{px:42,wpm:150,minSec:6,maxSec:16},
+  fast:{px:68,wpm:210,minSec:4,maxSec:10}};
+var autoPrefs={scroll:true,flip:true,speed:"medium"};
+try{var _ap=JSON.parse(localStorage.getItem("ivocab-junior2000-auto")||"null");
+  if(_ap){if(typeof _ap.scroll==="boolean")autoPrefs.scroll=_ap.scroll;
+    if(typeof _ap.flip==="boolean")autoPrefs.flip=_ap.flip;
+    if(AUTO_SPEEDS[_ap.speed])autoPrefs.speed=_ap.speed;}}catch(e){}
+function autoSavePrefs(){try{localStorage.setItem("ivocab-junior2000-auto",
+  JSON.stringify({scroll:autoPrefs.scroll,flip:autoPrefs.flip,speed:autoPrefs.speed}));}catch(e){}}
+var autoRunning=false,autoEverRan=false,autoRaf=null,autoLastTs=0,
+    autoPageStart=0,autoFlipAt=0,autoBottomSince=0,autoCarry=0,
+    followArmed=false,followPauseUntil=0,autoGraceUntil=0;
+var autoPlayBtn=document.getElementById("autoPlay"),
+    autoScrollBtn=document.getElementById("autoScroll"),
+    autoFlipBtn=document.getElementById("autoFlip"),
+    autoFollowBtn=document.getElementById("autoFollow"),
+    autoSpeedSel=document.getElementById("autoSpeed"),
+    autoStatusEl=document.getElementById("autoStatus");
+function autoSpeed(){return AUTO_SPEEDS[autoPrefs.speed]||AUTO_SPEEDS.medium;}
+function autoSyncUI(){
+  autoScrollBtn.setAttribute("aria-pressed",autoPrefs.scroll?"true":"false");
+  autoFlipBtn.setAttribute("aria-pressed",autoPrefs.flip?"true":"false");
+  autoFollowBtn.setAttribute("aria-pressed",followArmed?"true":"false");
+  autoSpeedSel.value=autoPrefs.speed;
+  autoPlayBtn.setAttribute("aria-pressed",autoRunning?"true":"false");
+  autoPlayBtn.textContent=autoRunning?"⏸ 停止自動":(autoEverRan?"▶ 繼續":"▶ 自動");
+  autoStatusEl.textContent=!autoRunning?""
+    :followArmed?"跟讀中…"
+    :(autoPrefs.scroll&&autoPrefs.flip)?"自動捲動翻頁中…"
+    :autoPrefs.scroll?"捲動中…":autoPrefs.flip?"自動翻頁中…":"";
+}
+function autoPageWords(){
+  var t=pages[curPage]?pages[curPage].textContent:"";
+  var m=t.match(/[A-Za-z']+/g);return m?m.length:0;
+}
+function autoArmPage(){
+  autoPageStart=performance.now();autoBottomSince=0;autoCarry=0;
+  var s=autoSpeed(),sec=Math.max(s.minSec,Math.min(s.maxSec,autoPageWords()/s.wpm*60));
+  autoFlipAt=autoPageStart+sec*1000;
+}
+function __autoPageChanged(){autoArmPage();}
+function autoStopLoop(){if(autoRaf)cancelAnimationFrame(autoRaf);autoRaf=null;}
+function autoPause(){
+  autoRunning=false;autoStopLoop();autoSyncUI();
+}
+function autoManualPause(){if(autoRunning&&!followArmed)autoPause();}
+function stopAutoAll(){
+  followArmed=false;autoPause();autoSyncUI();
+}
+function autoTick(ts){
+  if(!autoRunning)return;
+  var dt=Math.min(0.1,(ts-autoLastTs)/1000||0);autoLastTs=ts;
+  if(followArmed){
+    /* narration drives page turns via setNow(); nothing to scroll here */
+    if(audio.paused){stopAutoAll();return;}
+    autoRaf=requestAnimationFrame(autoTick);return;
+  }
+  var maxScroll=Math.max(0,stage.scrollHeight-stage.clientHeight);
+  var atBottom=stage.scrollTop>=maxScroll-2;
+  if(autoPrefs.scroll&&!atBottom){
+    autoCarry+=autoSpeed().px*dt;
+    var step=Math.floor(autoCarry);
+    if(step>0){autoCarry-=step;stage.scrollTop=Math.min(maxScroll,stage.scrollTop+step);}
+    atBottom=stage.scrollTop>=maxScroll-2;
+  }
+  if(atBottom){if(!autoBottomSince)autoBottomSince=ts;}
+  else autoBottomSince=0;
+  var last=curPage>=pages.length-1;
+  var due=false;
+  if(autoPrefs.flip){
+    if(autoPrefs.scroll&&maxScroll>4){
+      due=atBottom&&ts-autoBottomSince>=800&&ts-autoPageStart>=autoSpeed().minSec*1000;
+    }else due=ts>=autoFlipAt;
+  }else if(autoPrefs.scroll){
+    due=atBottom&&ts-autoBottomSince>=800;
+  }
+  if(due){
+    if(last){autoPause();autoStatusEl.textContent="讀完了";return;}
+    goToPage(curPage+1,1);
+    autoArmPage();
+  }
+  autoRaf=requestAnimationFrame(autoTick);
+}
+function autoStart(){
+  if(!document.body.classList.contains("in-unit"))return;
+  autoRunning=true;autoEverRan=true;autoLastTs=performance.now();
+  autoGraceUntil=performance.now()+600;
+  autoArmPage();autoSyncUI();
+  autoStopLoop();autoRaf=requestAnimationFrame(autoTick);
+}
+autoPlayBtn.addEventListener("click",function(){
+  if(autoRunning){stopAutoAll();return;}
+  /* ▶自動 is always silent: clear 跟讀, stop any voice first */
+  followArmed=false;
+  if(!audio.paused)audio.pause();
+  stopSpeech();stopAt=null;
+  if(curPage>=pages.length-1)goToPage(0,-1);
+  autoStart();
+});
+autoScrollBtn.addEventListener("click",function(){
+  autoPrefs.scroll=!autoPrefs.scroll;
+  if(autoPrefs.scroll&&followArmed){followArmed=false;if(!audio.paused)audio.pause();}
+  autoSavePrefs();autoArmPage();autoSyncUI();
+});
+autoFlipBtn.addEventListener("click",function(){
+  autoPrefs.flip=!autoPrefs.flip;
+  if(autoPrefs.flip&&followArmed){followArmed=false;if(!audio.paused)audio.pause();}
+  autoSavePrefs();autoArmPage();autoSyncUI();
+});
+autoSpeedSel.addEventListener("change",function(){
+  if(AUTO_SPEEDS[this.value])autoPrefs.speed=this.value;
+  autoSavePrefs();autoArmPage();autoSyncUI();
+});
+autoFollowBtn.addEventListener("click",function(){
+  if(followArmed){stopAutoAll();if(!audio.paused)audio.pause();return;}
+  /* explicit opt-in this session only */
+  followArmed=true;stopSpeech();stopAt=null;
+  var sec=pages[curPage].dataset.section;
+  if(sec!=="故事"){
+    var k=curIndex(audio.currentTime);
+    var target=(k>=0&&audio.currentTime<U.end)?sentPage[k]:1;
+    goToPage(target,target>curPage?1:-1);
+    if(audio.currentTime>=U.end)audio.currentTime=0;
+  }else if(audio.currentTime>=U.end){
+    goToPage(1,-1);audio.currentTime=0;
+  }
+  autoStart();
+  audio.play();
+});
+/* manual interaction pauses silent auto; manual scroll during
+   narration pauses only sentence-following */
+stage.addEventListener("wheel",function(){
+  if(performance.now()<autoGraceUntil)return;
+  if(!audio.paused){followPauseUntil=performance.now()+4000;}
+  else autoManualPause();
+},{passive:true});
+stage.addEventListener("touchmove",function(){
+  if(performance.now()<autoGraceUntil)return;
+  if(!audio.paused){followPauseUntil=performance.now()+4000;}
+},{passive:true});
+audio.addEventListener("ended",function(){if(followArmed)stopAutoAll();});
+function scrollFollowSentence(k){
+  if(audio.paused||k<0||!sentEls[k])return;
+  if(performance.now()<followPauseUntil)return;
+  if(sentPage[k]!==curPage)return;
+  var sr=stage.getBoundingClientRect(),er=sentEls[k].getBoundingClientRect();
+  var target=stage.scrollTop+(er.top-sr.top)-stage.clientHeight*0.35;
+  if(target>stage.scrollTop+4){
+    try{stage.scrollTo({top:target,behavior:"smooth"});}
+    catch(e){stage.scrollTop=target;}
+  }
+}
+autoSyncUI();
 
 buildUnit(DATA[0]);
 goToPage(0);
